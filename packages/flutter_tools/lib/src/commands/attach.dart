@@ -333,8 +333,12 @@ known, it can be explicitly provided to attach via the command-line, e.g.
       vmServiceUri = vmServiceDiscovery.uris;
 
       // Stop the timer once we receive the first uri.
+      var stopped = false;
       vmServiceUri = vmServiceUri.map((Uri uri) {
-        discoveryStatus.stop();
+        if (!stopped) {
+          discoveryStatus.stop();
+          stopped = true;
+        }
         return uri;
       });
     } else {
